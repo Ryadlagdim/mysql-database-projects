@@ -1,3 +1,5 @@
+USE library_db;
+
 -- 1. Books currently on loan (not yet returned) with member and due date.
 SELECT b.title, m.full_name AS member, l.due_on
 FROM loans l
@@ -25,11 +27,11 @@ ORDER BY available DESC;
 
 -- 4. Overdue loans: due date passed and no return.
 SELECT m.full_name, b.title, l.due_on,
-       CAST(julianday('now') - julianday(l.due_on) AS INTEGER) AS days_late  -- MySQL: DATEDIFF(CURDATE(), l.due_on)
+       DATEDIFF(CURDATE(), l.due_on) AS days_late
 FROM loans l
 JOIN books b   ON b.book_id = l.book_id
 JOIN members m ON m.member_id = l.member_id
-WHERE l.returned_on IS NULL AND l.due_on < date('now')                        -- MySQL: CURDATE()
+WHERE l.returned_on IS NULL AND l.due_on < CURDATE()
 ORDER BY days_late DESC;
 
 -- 5. Members who have never returned a book late.

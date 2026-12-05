@@ -1,3 +1,5 @@
+USE library_db;
+
 INSERT INTO authors (full_name, country, born_year) VALUES
  ('Victor Hugo', 'France', 1802),
  ('Jane Austen', 'United Kingdom', 1775),

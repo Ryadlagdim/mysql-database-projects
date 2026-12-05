@@ -18,7 +18,8 @@ def translate(sql):
     sql = sql.replace("DEFAULT (CURRENT_DATE)", "DEFAULT (date('now'))")
     sql = re.sub(r"\bSMALLINT\b|\bINT\b", "INTEGER", sql)
     sql = re.sub(r"VARCHAR\(\d+\)", "TEXT", sql)
-    sql = sql.replace("julianday('now') - julianday(l.due_on)", "julianday('now') - julianday(l.due_on)")
+    sql = sql.replace("DATEDIFF(CURDATE(), l.due_on)", "CAST(julianday('now') - julianday(l.due_on) AS INTEGER)")
+    sql = sql.replace("CURDATE()", "date('now')")
     return sql
 
 
@@ -31,10 +32,10 @@ def main():
     schema = re.sub(r",\s*\)", ")", schema)  # trailing comma left by removed INDEX lines
     conn.executescript(schema)
 
-    seed = open(os.path.join(BASE, "seed.sql")).read()
+    seed = translate(open(os.path.join(BASE, "seed.sql")).read())
     conn.executescript(seed)
 
-    queries = open(os.path.join(BASE, "queries.sql")).read().split(";")
+    queries = translate(open(os.path.join(BASE, "queries.sql")).read()).split(";")
     ran = 0
     for chunk in queries:
         stmt = chunk.strip()
