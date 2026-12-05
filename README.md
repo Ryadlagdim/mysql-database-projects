@@ -2,6 +2,12 @@
 
 A library-management database for **MySQL 8**: schema with foreign keys and constraints, seed data, and five analytical queries (joins, aggregates, anti-joins, date math).
 
+## Screenshots
+
+![Validation run](screenshots/validation.png)
+
+_Captured from a real run of the validation script._
+
 ## Contents
 
 ```
